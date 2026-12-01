@@ -48,22 +48,11 @@ node scripts/teste-carga.mjs http://localhost:3000 teste123
 
 O teste de carga compara o site com e sem cache e salva o resultado na pasta `resultados`. Use-o apenas contra a aplicação do grupo.
 
-## Rodar na nuvem (Azure Container Instances)
+## Rodar na nuvem
 
-Pré-requisito: conta [Azure for Students](https://azure.microsoft.com/free/students/). A imagem é publicada pelo GitHub em `ghcr.io/joao-pmb/encurtador:latest` a cada envio para a `main`. O pacote precisa estar público.
+O GitHub publica a imagem em `ghcr.io/joao-pmb/encurtador:latest` a cada envio para a `main`. O passo a passo das três opções gratuitas (Render, Azure Container Apps e Back4app) está em [GUIA_DO_GRUPO.txt](GUIA_DO_GRUPO.txt), na parte do Pedro.
 
-No [Azure Cloud Shell](https://shell.azure.com) (Bash), troque a região, o nome e a senha:
-
-```
-az provider register --namespace Microsoft.ContainerInstance --wait
-az group create --name encurtador-rg --location eastus
-az container create --resource-group encurtador-rg --name encurtador --image ghcr.io/joao-pmb/encurtador:latest --os-type Linux --cpu 1 --memory 1 --ports 80 --ip-address Public --dns-name-label encurtador-g5-puc --environment-variables PORT=80 --secure-environment-variables ADMIN_TOKEN=TROQUE_A_SENHA
-az container show --resource-group encurtador-rg --name encurtador --query ipAddress.fqdn --output tsv
-```
-
-O último comando mostra o endereço. Abra-o com `http://` na frente. O passo a passo completo, com soluções de erros, está em [GUIA_DO_GRUPO.txt](GUIA_DO_GRUPO.txt).
-
-_(Pedro: colocar aqui os prints do Azure)_
+_(Depois de escolher a nuvem: colocar aqui os comandos usados e os prints)_
 
 ## Organização do código
 

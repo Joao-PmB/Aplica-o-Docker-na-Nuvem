@@ -1,5 +1,7 @@
 # Mapa de Arquitetura: encurtador de links (G5)
 
+> Rascunho: provedor, máquina e custo serão trocados pelos da nuvem que o grupo escolher.
+
 ```mermaid
 flowchart LR
   U[Navegador] -- "HTTP: API e links curtos" --> E

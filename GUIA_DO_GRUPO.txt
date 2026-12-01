@@ -1,7 +1,12 @@
 =====================================================================
 COMO RODAR A APLICAÇÃO
 
+O projeto é privado: antes, aceite o convite do GitHub (chega por e-mail ou em
+https://github.com/Joao-PmB/Aplica-o-Docker-na-Nuvem/invitations).
+
 Precisa de Git e Docker (no Windows, Docker Desktop aberto).
+No git clone, entre com a sua conta do GitHub. No Windows abre o navegador. No Linux,
+instale o GitHub CLI e rode antes: gh auth login
 Um comando por linha:
 
 git clone https://github.com/Joao-PmB/Aplica-o-Docker-na-Nuvem.git
@@ -16,13 +21,14 @@ No Linux, se der "permission denied", coloque sudo antes de docker.
 
 JOÃO - SLIDES/APLICAÇÃO
 
-1. Envie o projeto ao GitHub e espere a aba Actions ficar verde.
-2. No seu perfil do GitHub, em Packages > encurtador > Package settings, deixe como Public.
-3. Convide Pedro e Matheus em Settings > Collaborators.
-4. Confirme com o professor o prazo de entrega no Teams.
-5. Faça os slides: problema, demonstração, Dockerfile, mapa, justificativas e custo.
-6. Faça 1 slide separado para o SURPREENDA, com os números do Matheus.
-7. Quando o Pedro escolher a nuvem, atualize o README e o MAPA_ARQUITETURA.md.
+Projeto enviado ao GitHub e convites: já feitos.
+
+1. No seu perfil do GitHub, em Packages > encurtador > Package settings, deixe como Public.
+2. Confirme com o professor o prazo de entrega no Teams e se ele consegue abrir o
+   repositório (hoje ele é privado).
+3. Faça os slides: problema, demonstração, Dockerfile, mapa, justificativas e custo.
+4. Faça 1 slide separado para o SURPREENDA, com os números do Matheus.
+5. Quando o Pedro escolher a nuvem, atualize o README e o MAPA_ARQUITETURA.md.
 
 Sua fala (0 a 5 min): explique o problema e mostre o site. Crie um link, abra no
 celular, mostre o clique contado e a tela Painel.
