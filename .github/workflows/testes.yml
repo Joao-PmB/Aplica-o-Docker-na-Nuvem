@@ -1,0 +1,31 @@
+# A cada envio para a main: testa no Linux e no Windows e publica a imagem Docker.
+name: Testes e imagem
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  testes:
+    strategy:
+      matrix:
+        sistema: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.sistema }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+  imagem:
+    needs: testes
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+      - run: docker build -t ghcr.io/joao-pmb/encurtador:latest .
+      - run: docker push ghcr.io/joao-pmb/encurtador:latest
