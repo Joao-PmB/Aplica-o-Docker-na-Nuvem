@@ -90,6 +90,8 @@ Depois de escolher:
 1. Abra o site no 4G e na rede da faculdade.
 2. Tire prints da publicação e salve na pasta docs.
 3. Mande ao grupo o serviço escolhido, o endereço e a senha.
+4. Para o SURPREENDA, instale o Node.js 22.13 ou mais novo, clone o projeto (início
+   do guia) e rode npm ci na pasta. Ensaie o comando com o Matheus.
 
 Sua fala (5 a 8 min): explique cada linha do Dockerfile (há comentários nele), o
 mapa e a nuvem. Pontos principais: são duas etapas para a imagem final ficar menor,
@@ -104,10 +106,12 @@ Instale Git, Docker e Node.js 22.13 ou mais novo.
 
 1. Siga o README no Windows e no Linux e corrija o que não funcionar.
 2. Dentro da pasta do projeto, rode npm ci e depois npm test. Devem passar 12 testes.
+   No Windows, se aparecer "execução de scripts foi desabilitada", use npm.cmd ci
+   e npm.cmd test (vale também para o Pedro).
 3. No site, teste senha errada, link inválido, criar, abrir, copiar e apagar.
 4. Meça a carga no site publicado pelo Pedro e mande a tabela ao João:
 
-node scripts/teste-carga.mjs ENDERECO SENHA 10 3 10,50
+node scripts/teste-carga.mjs ENDERECO SENHA 10 3 "10,50"
 
    Teste somente o nosso site. Se der muitos erros, use menos conexões.
 5. Grave um vídeo do teste para usar se a internet falhar.
