@@ -9,7 +9,7 @@ No git clone, entre com a sua conta do GitHub. No Windows abre o navegador. No L
 instale o GitHub CLI e rode antes: gh auth login
 Um comando por linha:
 
-git clone https://github.com/Joao-PmB/Aplica-o-Docker-na-Nuvem.git
+caso não tenha o projeto/pasta na sua maquina: git clone https://github.com/Joao-PmB/Aplica-o-Docker-na-Nuvem.git
 cd Aplica-o-Docker-na-Nuvem
 docker build -t encurtador .
 docker run -d --name encurtador -p 3000:3000 -v encurtador-dados:/data -e ADMIN_TOKEN=teste123 encurtador
