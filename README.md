@@ -4,7 +4,9 @@ Trabalho de Arquitetura de Computadores II (PUC Goiás, AED N2, grupo G5).
 
 Links longos são difíceis de ditar, projetar e digitar, e não dizem quantas pessoas acessaram. Este site cria links curtos, conta os cliques e mostra em tempo real quanto o servidor está trabalhando.
 
-**Aplicação na nuvem:** _(Pedro: colocar o endereço aqui)_
+**Aplicação na nuvem:** https://encurtador-e8lj.onrender.com
+
+No plano gratuito o serviço dorme após 15 minutos sem acesso, e o primeiro pedido pode levar cerca de 1 minuto. Criar e listar links exige a senha de administrador; abrir um link curto e ver o Painel não.
 
 **Mapa de Arquitetura:** [MAPA_ARQUITETURA.md](MAPA_ARQUITETURA.md)
 
@@ -46,13 +48,39 @@ npm test
 node scripts/teste-carga.mjs http://localhost:3000 teste123
 ```
 
-O teste de carga compara o site com e sem cache e salva o resultado na pasta `resultados`. Use-o apenas contra a aplicação do grupo.
+O teste de carga compara o site com e sem cache e salva o resultado na pasta `resultados`. Use-o apenas contra a sua própria instalação.
 
-## Rodar na nuvem
+## Rodar na nuvem (Render)
 
-O GitHub publica a imagem em `ghcr.io/joao-pmb/encurtador:latest` a cada envio para a `main`. O passo a passo das três opções gratuitas (Render, Azure Container Apps e Back4app) está em [GUIA_DO_GRUPO.txt](GUIA_DO_GRUPO.txt), na parte do Pedro.
+A cada envio para a `main`, o GitHub Actions testa o código no Linux e no Windows e publica a imagem em `ghcr.io/joao-pmb/encurtador:latest`. O Render executa essa imagem pronta.
 
-_(Depois de escolher a nuvem: colocar aqui os comandos usados e os prints)_
+Pré-requisito: conta no [Render](https://render.com) (plano Free).
+
+1. Clique em **New > Web Service > Existing Image**.
+2. Em *Image URL*, cole `ghcr.io/joao-pmb/encurtador:latest`.
+3. Escolha o plano **Free**.
+4. Em **Advanced**, crie a variável `ADMIN_TOKEN` com uma senha forte e use `/health` em *Health Check Path*.
+5. Clique em **Deploy** e espere a mensagem `Your service is live`.
+
+Confira pelo terminal, trocando o endereço pelo do seu serviço:
+
+```
+curl https://encurtador-e8lj.onrender.com/health
+```
+
+A resposta esperada é `{"status":"ok"}`.
+
+A imagem do grupo é pública, então qualquer pessoa pode usá-la nesses passos. Depois de um novo envio, use **Manual Deploy** no Render para baixar a versão mais recente.
+
+### Prints das etapas
+
+Primeira publicação concluída (o Render define a porta pela variável `PORT`, por isso o log mostra 10000):
+
+![Deploy no Render](PedroRender_Nuvem/ConsoleRender_Deploy.png)
+
+Serviço sendo acordado e o site abrindo:
+
+![Serviço no Render](PedroRender_Nuvem/GifPraColocarNosSlidesMostrandoOQuaoRapidoE.gif)
 
 ## Organização do código
 
