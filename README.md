@@ -76,11 +76,11 @@ A imagem do grupo é pública, então qualquer pessoa pode usá-la nesses passos
 
 Primeira publicação concluída (o Render define a porta pela variável `PORT`, por isso o log mostra 10000):
 
-![Deploy no Render](PedroRender_Nuvem/ConsoleRender_Deploy.png)
+![Deploy no Render](docs/render-deploy.png)
 
 Serviço sendo acordado e o site abrindo:
 
-![Serviço no Render](PedroRender_Nuvem/GifPraColocarNosSlidesMostrandoOQuaoRapidoE.gif)
+![Serviço no Render](docs/render-acordando.gif)
 
 ## Organização do código
 
@@ -90,3 +90,4 @@ Serviço sendo acordado e o site abrindo:
 | `client` | Interface (React) |
 | `tests` | Testes automáticos |
 | `scripts` | Teste de carga |
+| `docs` | Prints da aplicação e da publicação no Render |
