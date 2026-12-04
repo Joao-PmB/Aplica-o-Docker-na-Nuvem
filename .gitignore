@@ -3,3 +3,6 @@ dist
 data
 .env
 resultados
+
+# textos locais podem ter senhas: nunca enviar
+*.txt
